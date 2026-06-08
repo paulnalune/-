@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit — БААЛ Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ── Kit-only layout styles ── */
+    .kit-body {
+      background: #F8F8F5;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* Header */
+    .kit-header {
+      background: linear-gradient(150deg, #0C1D35 0%, #0F2848 100%);
+      padding: 48px 64px 44px;
+      margin-bottom: 56px;
+    }
+    .kit-header__eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 12px;
+    }
+    .kit-header__title {
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .kit-header__sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+    .kit-header__meta {
+      display: flex;
+      gap: 32px;
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .kit-header__meta-item { font-size: 12px; color: rgba(255,255,255,0.45); }
+    .kit-header__meta-item strong { display: block; font-size: 13px; color: rgba(255,255,255,0.8); margin-bottom: 2px; }
+
+    /* Sections */
+    .kit-section {
+      max-width: 1200px;
+      margin: 0 auto 64px;
+      padding-inline: 64px;
+    }
+    .kit-section__title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8B8B82;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #EAEAE5;
+    }
+
+    /* Color swatches */
+    .kit-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .kit-swatch {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .kit-swatch__color {
+      height: 72px;
+    }
+    .kit-swatch__info {
+      background: #fff;
+      padding: 10px 12px;
+    }
+    .kit-swatch__name {
+      font-size: 11px;
+      font-weight: 500;
+      color: #0F0F0E;
+      margin-bottom: 2px;
+    }
+    .kit-swatch__token {
+      font-size: 10px;
+      color: #8B8B82;
+      font-family: 'Courier New', monospace;
+    }
+    .kit-swatch__hex {
+      font-size: 10px;
+      color: #8B8B82;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* Group labels within section */
+    .kit-group-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #8B8B82;
+      margin: 28px 0 12px;
+    }
+    .kit-group-label:first-child { margin-top: 0; }
+
+    /* Typography scale */
+    .kit-type-row {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      padding: 16px 0;
+      border-bottom: 1px solid #EAEAE5;
+    }
+    .kit-type-row:last-child { border-bottom: none; }
+    .kit-type-meta {
+      min-width: 180px;
+      flex-shrink: 0;
+    }
+    .kit-type-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #8B8B82;
+    }
+    .kit-type-spec {
+      font-size: 10px;
+      color: #B0B0A8;
+      font-family: 'Courier New', monospace;
+      margin-top: 3px;
+    }
+    .kit-type-sample { flex: 1; }
+
+    /* Buttons row */
+    .kit-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #EAEAE5;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .kit-row--dark {
+      background: linear-gradient(150deg, #0C1D35 0%, #0F2848 100%);
+      border-color: rgba(255,255,255,0.08);
+    }
+    .kit-row-label {
+      font-size: 11px;
+      color: #8B8B82;
+      margin-bottom: 8px;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* Tag pills grid */
+    .kit-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #EAEAE5;
+      border-radius: 10px;
+    }
+
+    /* Form demo */
+    .kit-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .kit-form-panel {
+      background: #fff;
+      border: 1px solid #EAEAE5;
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .kit-form-panel__title {
+      font-size: 12px;
+      font-weight: 500;
+      color: #8B8B82;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    /* Token table */
+    .kit-token-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .kit-token-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #8B8B82;
+      padding: 8px 16px;
+      border-bottom: 1px solid #EAEAE5;
+    }
+    .kit-token-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid #F0F0EC;
+      color: #0F0F0E;
+      vertical-align: middle;
+    }
+    .kit-token-table tr:last-child td { border-bottom: none; }
+    .kit-token-table code {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: #185FA5;
+      background: #EBF3FC;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .kit-token-table .swatch-inline {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      display: inline-block;
+      vertical-align: middle;
+      border: 1px solid rgba(0,0,0,0.08);
+      margin-right: 8px;
+    }
+
+    /* Radius demo */
+    .kit-radius-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .kit-radius-box {
+      background: #fff;
+      border: 2px solid #185FA5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kit-radius-name { font-size: 11px; font-weight: 500; color: #0F0F0E; }
+    .kit-radius-val  { font-size: 10px; color: #8B8B82; font-family: 'Courier New', monospace; }
+
+    /* Card demo wrapper */
+    .kit-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    /* Availability badges */
+    .kit-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #EAEAE5;
+      border-radius: 10px;
+    }
+
+    /* Motion */
+    .kit-motion-demo {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .kit-motion-box {
+      background: #fff;
+      border: 1px solid #EAEAE5;
+      border-radius: 10px;
+      padding: 20px 28px;
+      text-align: center;
+    }
+    .kit-motion-box__label { font-size: 11px; color: #8B8B82; margin-bottom: 12px; }
+    .kit-motion-swatch {
+      width: 48px;
+      height: 48px;
+      background: var(--color-primary);
+      border-radius: 8px;
+      margin: 0 auto;
+      transition: transform 0.25s var(--ease);
+      cursor: pointer;
+    }
+    .kit-motion-swatch:hover { transform: translateY(-4px) scale(1.06); }
+
+    /* Eyebrow demo bg */
+    .kit-eyebrow-demo {
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #EAEAE5;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Print hint */
+    .kit-export-bar {
+      max-width: 1200px;
+      margin: 0 auto 32px;
+      padding-inline: 64px;
+    }
+    .kit-export-note {
+      background: #EBF3FC;
+      border: 1px solid #C5DCF4;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 13px;
+      color: #185FA5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body class="kit-body">
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <div class="kit-header">
+    <div class="kit-header__eyebrow">Design System</div>
+    <div class="kit-header__title">БААЛ — UI Kit</div>
+    <div class="kit-header__sub">Компоненты, токены и типографика сайта ООО «БААЛ»</div>
+    <div class="kit-header__meta">
+      <div class="kit-header__meta-item"><strong>Версия</strong>1.0 · 2026</div>
+      <div class="kit-header__meta-item"><strong>Шрифт</strong>Inter 400 / 500</div>
+      <div class="kit-header__meta-item"><strong>Сетка</strong>1240px max-width · 40px gutter</div>
+      <div class="kit-header__meta-item"><strong>Стек</strong>HTML + CSS + Vanilla JS</div>
+    </div>
+  </div>
+
+  <!-- Export note -->
+  <div class="kit-export-bar">
+    <div class="kit-export-note">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#185FA5" stroke-width="1.5"/><path d="M8 7v4M8 5.5v.5" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Для экспорта: Ctrl+P → «Сохранить как PDF» → убрать колонтитулы. Компоненты рендерятся из живого <code>styles.css</code>.
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       1. ЦВЕТА
+  ═══════════════════════════════════════════ -->
+  <div class="kit-section">
+    <div class="kit-section__title">01 — Цвета</div>
+
+    <div class="kit-group-label">Бренд</div>
+    <div class="kit-swatches">
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#185FA5"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">Primary</div>
+          <div class="kit-swatch__token">--color-primary</div>
+          <div class="kit-swatch__hex">#185FA5</div>
+        </div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#0C447C"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">Primary Hover</div>
+          <div class="kit-swatch__token">--color-primary-hover</div>
+          <div class="kit-swatch__hex">#0C447C</div>
+        </div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#EBF3FC"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">Primary Light</div>
+          <div class="kit-swatch__token">--color-primary-light</div>
+          <div class="kit-swatch__hex">#EBF3FC</div>
+        </div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#C5DCF4"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">Primary Mid</div>
+          <div class="kit-swatch__token">--color-primary-mid</div>
+          <div class="kit-swatch__hex">#C5DCF4</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kit-group-label">Текст</div>
+    <div class="kit-swatches">
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#0F0F0E"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">Text Primary</div>
+          <div class="kit-swatch__token">--color-text-1</div>
+          <div class="kit-swatch__hex">#0F0F0E</div>
+        </div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#52524A"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">Text Secondary</div>
+          <div class="kit-swatch__token">--color-text-2</div>
+          <div class="kit-swatch__hex">#52524A</div>
+        </div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#8B8B82"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">Text Muted</div>
+          <div class="kit-swatch__token">--color-text-3</div>
+          <div class="kit-swatch__hex">#8B8B82</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kit-group-label">Поверхности</div>
+    <div class="kit-swatches">
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#F8F8F5; border-bottom:1px solid #eee"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">BG Page</div>
+          <div class="kit-swatch__token">--color-bg</div>
+          <div class="kit-swatch__hex">#F8F8F5</div>
+        </div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#FFFFFF; border-bottom:1px solid #eee"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">BG White</div>
+          <div class="kit-swatch__token">--color-bg-white</div>
+          <div class="kit-swatch__hex">#FFFFFF</div>
+        </div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#F0F0EC"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">BG Alt</div>
+          <div class="kit-swatch__token">--color-bg-alt</div>
+          <div class="kit-swatch__hex">#F0F0EC</div>
+        </div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#E2E2DC"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">Border</div>
+          <div class="kit-swatch__token">--color-border</div>
+          <div class="kit-swatch__hex">#E2E2DC</div>
+        </div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#EAEAE5"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">Border Light</div>
+          <div class="kit-swatch__token">--color-border-lt</div>
+          <div class="kit-swatch__hex">#EAEAE5</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kit-group-label">Состояния</div>
+    <div class="kit-swatches">
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#C8312A"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">Error</div>
+          <div class="kit-swatch__token">—</div>
+          <div class="kit-swatch__hex">#C8312A</div>
+        </div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#0C1D35"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">Dark BG (форма)</div>
+          <div class="kit-swatch__token">—</div>
+          <div class="kit-swatch__hex">#0C1D35</div>
+        </div>
+      </div>
+      <div class="kit-swatch">
+        <div class="kit-swatch__color" style="background:#0F2848"></div>
+        <div class="kit-swatch__info">
+          <div class="kit-swatch__name">Dark BG end</div>
+          <div class="kit-swatch__token">—</div>
+          <div class="kit-swatch__hex">#0F2848</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       2. ТИПОГРАФИКА
+  ═══════════════════════════════════════════ -->
+  <div class="kit-section">
+    <div class="kit-section__title">02 — Типографика</div>
+
+    <div class="kit-type-row">
+      <div class="kit-type-meta">
+        <div class="kit-type-label">H1 / Hero</div>
+        <div class="kit-type-spec">40px · wt 500 · ls -0.02em · lh 1.2</div>
+      </div>
+      <div class="kit-type-sample" style="font-size:40px;font-weight:500;letter-spacing:-0.02em;line-height:1.2;color:#0F0F0E;">Медицинские перчатки</div>
+    </div>
+    <div class="kit-type-row">
+      <div class="kit-type-meta">
+        <div class="kit-type-label">H2 / Section</div>
+        <div class="kit-type-spec">32px · wt 500 · ls -0.025em · lh 1.2</div>
+      </div>
+      <div class="kit-type-sample" style="font-size:32px;font-weight:500;letter-spacing:-0.025em;line-height:1.2;color:#0F0F0E;">Наши товары</div>
+    </div>
+    <div class="kit-type-row">
+      <div class="kit-type-meta">
+        <div class="kit-type-label">H3 / Card title</div>
+        <div class="kit-type-spec">20px · wt 500 · ls -0.02em · lh 1.2</div>
+      </div>
+      <div class="kit-type-sample" style="font-size:20px;font-weight:500;letter-spacing:-0.02em;line-height:1.2;color:#0F0F0E;">MiniMAX текстурированные</div>
+    </div>
+    <div class="kit-type-row">
+      <div class="kit-type-meta">
+        <div class="kit-type-label">Body / Desc</div>
+        <div class="kit-type-spec">14px · wt 400 · lh 1.55</div>
+      </div>
+      <div class="kit-type-sample" style="font-size:14px;color:#52524A;line-height:1.55;">Оптовые поставки медицинских перчаток учреждениям Чувашии. Работаем с 2006 года по&nbsp;44-ФЗ и&nbsp;223-ФЗ.</div>
+    </div>
+    <div class="kit-type-row">
+      <div class="kit-type-meta">
+        <div class="kit-type-label">Body Small</div>
+        <div class="kit-type-spec">13px · wt 400 · lh 1.5</div>
+      </div>
+      <div class="kit-type-sample" style="font-size:13px;color:#52524A;line-height:1.5;">Хирургические стерильные, латексные, опудренные</div>
+    </div>
+    <div class="kit-type-row">
+      <div class="kit-type-meta">
+        <div class="kit-type-label">Caption</div>
+        <div class="kit-type-spec">12px · wt 400 · lh 1.5</div>
+      </div>
+      <div class="kit-type-sample" style="font-size:12px;color:#8B8B82;line-height:1.5;">Рег. удостоверение: РУ 2018/7426</div>
+    </div>
+    <div class="kit-type-row">
+      <div class="kit-type-meta">
+        <div class="kit-type-label">Micro / Label</div>
+        <div class="kit-type-spec">11px · wt 400–500</div>
+      </div>
+      <div class="kit-type-sample" style="font-size:11px;color:#8B8B82;">ФСР 2008/03089 · fnum</div>
+    </div>
+    <div class="kit-type-row">
+      <div class="kit-type-meta">
+        <div class="kit-type-label">Eyebrow</div>
+        <div class="kit-type-spec">11px · wt 500 · ls 0.07em · UPPERCASE</div>
+      </div>
+      <div class="kit-type-sample">
+        <div class="eyebrow" style="margin-bottom:0">
+          <svg width="5" height="5" viewBox="0 0 5 5"><circle cx="2.5" cy="2.5" r="2.5" fill="currentColor"/></svg>
+          Каталог товаров
+        </div>
+      </div>
+    </div>
+    <div class="kit-type-row">
+      <div class="kit-type-meta">
+        <div class="kit-type-label">Section Label</div>
+        <div class="kit-type-spec">11px · wt 500 · ls 0.07em · color-text-3</div>
+      </div>
+      <div class="kit-type-sample">
+        <div class="section-label" style="margin-bottom:0">Как работаем</div>
+      </div>
+    </div>
+    <div class="kit-type-row">
+      <div class="kit-type-meta">
+        <div class="kit-type-label">Stat Number (Hero)</div>
+        <div class="kit-type-spec">28px · wt 500 · ls -0.03em</div>
+      </div>
+      <div class="kit-type-sample" style="font-size:28px;font-weight:500;letter-spacing:-0.03em;color:#0F0F0E;">740 млн ₽</div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       3. КНОПКИ
+  ═══════════════════════════════════════════ -->
+  <div class="kit-section">
+    <div class="kit-section__title">03 — Кнопки</div>
+
+    <div class="kit-row-label">Основные варианты · height 40px · 13px · radius-md (8px)</div>
+    <div class="kit-row">
+      <button class="btn btn--primary">Запросить КП</button>
+      <button class="btn btn--outline">Смотреть каталог</button>
+      <button class="btn btn--ghost">Сбросить фильтры</button>
+    </div>
+
+    <div class="kit-row-label">Малые · btn--sm · height 34px · 12px</div>
+    <div class="kit-row">
+      <button class="btn btn--outline btn--sm">Скачать РУ</button>
+      <button class="btn btn--primary btn--sm">+ В запрос</button>
+    </div>
+
+    <div class="kit-row-label">Полная ширина · btn--full</div>
+    <div class="kit-row" style="flex-direction:column;align-items:stretch;max-width:360px;">
+      <button class="btn btn--primary btn--full">Отправить заявку</button>
+    </div>
+
+    <div class="kit-row-label">На тёмном фоне</div>
+    <div class="kit-row kit-row--dark">
+      <button class="btn btn--primary">Запросить КП</button>
+      <button class="btn btn--outline" style="color:#fff;border-color:rgba(255,255,255,0.3);">Смотреть каталог</button>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       4. ТЕГИ (TAG PILLS)
+  ═══════════════════════════════════════════ -->
+  <div class="kit-section">
+    <div class="kit-section__title">04 — Теги / Tag Pills</div>
+
+    <div class="kit-pills">
+      <span class="tag-pill tag-pill--ardeil">Ардейл</span>
+      <span class="tag-pill tag-pill--atex">Атекс</span>
+      <span class="tag-pill tag-pill--latex">Латекс</span>
+      <span class="tag-pill tag-pill--nitrile">Нитрил</span>
+      <span class="tag-pill tag-pill--sterile">Стерильные</span>
+      <span class="tag-pill tag-pill--nonsterile">Нестерильные</span>
+      <span class="tag-pill tag-pill--exam">Смотровые</span>
+      <span class="tag-pill tag-pill--diag">Диагностические</span>
+      <span class="tag-pill tag-pill--surg">Хирургические</span>
+    </div>
+
+    <div style="margin-top:16px;">
+      <table class="kit-token-table" style="background:#fff;border:1px solid #EAEAE5;border-radius:10px;overflow:hidden;">
+        <thead>
+          <tr>
+            <th>Класс</th>
+            <th>BG</th>
+            <th>Цвет текста</th>
+            <th>Использование</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>tag-pill--ardeil</code></td><td><span class="swatch-inline" style="background:#E6F1FB"></span>#E6F1FB</td><td><span class="swatch-inline" style="background:#0C447C"></span>#0C447C</td><td>Бренд Ардейл</td></tr>
+          <tr><td><code>tag-pill--atex</code></td><td><span class="swatch-inline" style="background:#E1F5EE"></span>#E1F5EE</td><td><span class="swatch-inline" style="background:#085041"></span>#085041</td><td>Бренд Атекс</td></tr>
+          <tr><td><code>tag-pill--latex</code></td><td><span class="swatch-inline" style="background:#FAEEDA"></span>#FAEEDA</td><td><span class="swatch-inline" style="background:#633806"></span>#633806</td><td>Материал: латекс</td></tr>
+          <tr><td><code>tag-pill--nitrile</code></td><td><span class="swatch-inline" style="background:#EEEDFE"></span>#EEEDFE</td><td><span class="swatch-inline" style="background:#3C3489"></span>#3C3489</td><td>Материал: нитрил</td></tr>
+          <tr><td><code>tag-pill--sterile</code></td><td><span class="swatch-inline" style="background:#EAF3DE"></span>#EAF3DE</td><td><span class="swatch-inline" style="background:#27500A"></span>#27500A</td><td>Стерильные</td></tr>
+          <tr><td><code>tag-pill--nonsterile</code></td><td><span class="swatch-inline" style="background:#F1EFE8"></span>#F1EFE8</td><td><span class="swatch-inline" style="background:#44443E"></span>#44443E</td><td>Нестерильные</td></tr>
+          <tr><td><code>tag-pill--exam</code></td><td><span class="swatch-inline" style="background:#FEF0E6"></span>#FEF0E6</td><td><span class="swatch-inline" style="background:#7A3008"></span>#7A3008</td><td>Смотровые</td></tr>
+          <tr><td><code>tag-pill--diag</code></td><td><span class="swatch-inline" style="background:#E8F4FE"></span>#E8F4FE</td><td><span class="swatch-inline" style="background:#0A4A7C"></span>#0A4A7C</td><td>Диагностические</td></tr>
+          <tr><td><code>tag-pill--surg</code></td><td><span class="swatch-inline" style="background:#FCE8EF"></span>#FCE8EF</td><td><span class="swatch-inline" style="background:#7A0830"></span>#7A0830</td><td>Хирургические</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       5. БЕЙДЖИ НАЛИЧИЯ
+  ═══════════════════════════════════════════ -->
+  <div class="kit-section">
+    <div class="kit-section__title">05 — Бейджи наличия</div>
+    <div class="kit-badges">
+      <span class="availability-badge availability-badge--in-stock">В наличии</span>
+      <span class="availability-badge availability-badge--low-stock">Под заказ</span>
+      <span class="availability-badge availability-badge--out-of-stock">Нет в наличии</span>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       6. ФОРМА
+  ═══════════════════════════════════════════ -->
+  <div class="kit-section">
+    <div class="kit-section__title">06 — Форма</div>
+
+    <div class="kit-form-grid">
+      <!-- Inputs -->
+      <div class="kit-form-panel">
+        <div class="kit-form-panel__title">Поля ввода · height 42px · 14px</div>
+
+        <div class="form__field" style="margin-bottom:14px;">
+          <label class="form__label">Ваше имя</label>
+          <input class="form__input" type="text" placeholder="Иван Петров">
+        </div>
+        <div class="form__field" style="margin-bottom:14px;">
+          <label class="form__label">Email</label>
+          <input class="form__input is-error" type="email" placeholder="info@clinic.ru">
+          <span class="form__error-msg" style="display:block;">Введите корректный email</span>
+        </div>
+        <div class="form__field" style="margin-bottom:14px;">
+          <label class="form__label">Комментарий</label>
+          <textarea class="form__input form__textarea" placeholder="Сроки, условия поставки..." rows="3"></textarea>
+        </div>
+        <div class="form__field">
+          <label class="form__checkbox-label">
+            <input type="checkbox" class="form__checkbox" checked>
+            <span class="form__checkbox-custom"></span>
+            <span class="form__checkbox-text">Я даю согласие на обработку персональных данных в соответствии с ФЗ-152 и <a href="#" class="form__link">политикой конфиденциальности</a></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- States + labels -->
+      <div class="kit-form-panel">
+        <div class="kit-form-panel__title">Состояния и метки</div>
+
+        <div class="form__field" style="margin-bottom:14px;">
+          <label class="form__label">Default</label>
+          <input class="form__input" type="text" placeholder="Placeholder текст">
+        </div>
+        <div class="form__field" style="margin-bottom:14px;">
+          <label class="form__label">Focused (имитация)</label>
+          <input class="form__input" type="text" value="Введённое значение" style="border-color:var(--color-primary);box-shadow:0 0 0 3px rgba(24,95,165,0.1);background:#fff;">
+        </div>
+        <div class="form__field" style="margin-bottom:14px;">
+          <label class="form__label">Error</label>
+          <input class="form__input is-error" type="text" value="Некорректное">
+          <span class="form__error-msg" style="display:block;">Поле обязательно</span>
+        </div>
+        <div class="form__field" style="margin-bottom:0;">
+          <label class="form__label">Disabled</label>
+          <input class="form__input" type="text" placeholder="Недоступно" disabled style="opacity:0.45;cursor:not-allowed;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       7. КАРТОЧКА ТОВАРА
+  ═══════════════════════════════════════════ -->
+  <div class="kit-section">
+    <div class="kit-section__title">07 — Карточка товара</div>
+
+    <div class="kit-card-grid">
+      <!-- Default card -->
+      <div class="product-card">
+        <div class="product-card__img">
+          <img src="minimax.jpg" alt="MiniMAX" class="product-card__photo">
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__tags">
+            <span class="tag-pill tag-pill--ardeil">Ардейл</span>
+            <span class="tag-pill tag-pill--latex">Латекс</span>
+            <span class="tag-pill tag-pill--exam">Смотровые</span>
+          </div>
+          <div class="product-card__name">MiniMAX</div>
+          <div class="product-card__subdesc">Смотровые нестерильные</div>
+          <div class="product-card__ru">РУ 2018/7426</div>
+          <div class="product-card__actions">
+            <button class="btn btn--outline btn--sm">Скачать РУ</button>
+            <button class="btn btn--primary btn--sm">+ В запрос</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card with hover note -->
+      <div class="product-card" style="border-color:var(--color-primary-mid);box-shadow:0 4px 24px rgba(24,95,165,0.07);transform:translateY(-2px);">
+        <div class="product-card__img">
+          <img src="demax.jpg" alt="DeMAX" class="product-card__photo">
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__tags">
+            <span class="tag-pill tag-pill--ardeil">Ардейл</span>
+            <span class="tag-pill tag-pill--nitrile">Нитрил</span>
+            <span class="tag-pill tag-pill--exam">Смотровые</span>
+          </div>
+          <div class="product-card__name">DeMAX</div>
+          <div class="product-card__subdesc">Смотровые нестерильные</div>
+          <div class="product-card__ru">РУ 2021/14235</div>
+          <div class="product-card__actions">
+            <button class="btn btn--outline btn--sm">Скачать РУ</button>
+            <button class="btn btn--primary btn--sm">+ В запрос</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sterimax card -->
+      <div class="product-card">
+        <div class="product-card__img">
+          <img src="sterimax.jpg" alt="SteriMAX" class="product-card__photo">
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__tags">
+            <span class="tag-pill tag-pill--ardeil">Ардейл</span>
+            <span class="tag-pill tag-pill--latex">Латекс</span>
+            <span class="tag-pill tag-pill--surg">Хирургические</span>
+            <span class="tag-pill tag-pill--sterile">Стерильные</span>
+          </div>
+          <div class="product-card__name">SteriMAX</div>
+          <div class="product-card__subdesc">Хирургические стерильные</div>
+          <div class="product-card__ru">ФСР 2008/03089</div>
+          <div class="product-card__actions">
+            <button class="btn btn--outline btn--sm">Скачать РУ</button>
+            <button class="btn btn--primary btn--sm">+ В запрос</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       8. ТОКЕНЫ ФОРМЫ (РАДИУС, ОТСТУПЫ, MOTION)
+  ═══════════════════════════════════════════ -->
+  <div class="kit-section">
+    <div class="kit-section__title">08 — Форма, Радиус, Анимация</div>
+
+    <div class="kit-group-label">Радиусы</div>
+    <div class="kit-radius-row" style="margin-bottom:32px;">
+      <div style="text-align:center;">
+        <div class="kit-radius-box" style="width:64px;height:64px;border-radius:6px;">
+          <span class="kit-radius-name">SM</span>
+          <span class="kit-radius-val">6px</span>
+        </div>
+        <div style="font-size:10px;color:#8B8B82;margin-top:6px;font-family:monospace;">--radius-sm</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="kit-radius-box" style="width:80px;height:80px;border-radius:8px;">
+          <span class="kit-radius-name">MD</span>
+          <span class="kit-radius-val">8px</span>
+        </div>
+        <div style="font-size:10px;color:#8B8B82;margin-top:6px;font-family:monospace;">--radius-md</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="kit-radius-box" style="width:100px;height:100px;border-radius:14px;">
+          <span class="kit-radius-name">LG</span>
+          <span class="kit-radius-val">14px</span>
+        </div>
+        <div style="font-size:10px;color:#8B8B82;margin-top:6px;font-family:monospace;">--radius-lg</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="kit-radius-box" style="width:120px;height:36px;border-radius:100px;">
+          <span class="kit-radius-name">PILL</span>
+          <span class="kit-radius-val">100px</span>
+        </div>
+        <div style="font-size:10px;color:#8B8B82;margin-top:6px;font-family:monospace;">--radius-pill</div>
+      </div>
+    </div>
+
+    <div class="kit-group-label">Анимация — наведи для демо</div>
+    <div class="kit-motion-demo">
+      <div class="kit-motion-box">
+        <div class="kit-motion-box__label">Кнопки / Поля<br><span style="font-family:monospace;font-size:10px;">0.15s var(--ease)</span></div>
+        <button class="btn btn--primary" style="transition:background 0.15s cubic-bezier(0.25,0.1,0.25,1);">Hover me</button>
+      </div>
+      <div class="kit-motion-box">
+        <div class="kit-motion-box__label">Карточки товара<br><span style="font-family:monospace;font-size:10px;">0.18s var(--ease)</span></div>
+        <div class="kit-motion-swatch"></div>
+      </div>
+      <div class="kit-motion-box">
+        <div class="kit-motion-box__label">Фото в карточке<br><span style="font-family:monospace;font-size:10px;">scale(1.04) 0.25s ease</span></div>
+        <div style="width:64px;height:64px;overflow:hidden;border-radius:8px;margin:0 auto;">
+          <div style="width:100%;height:100%;background:var(--color-primary-light);transition:transform 0.25s ease;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#185FA5" stroke-width="1.5"/><circle cx="9" cy="9" r="2" stroke="#185FA5" stroke-width="1.5"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       9. АДАПТИВ — БРЕЙКПОИНТЫ
+  ═══════════════════════════════════════════ -->
+  <div class="kit-section">
+    <div class="kit-section__title">09 — Адаптив</div>
+    <table class="kit-token-table" style="background:#fff;border:1px solid #EAEAE5;border-radius:10px;overflow:hidden;">
+      <thead>
+        <tr>
+          <th>Брейкпоинт</th>
+          <th>Ключевые изменения</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>≤ 1100px</code></td><td>Каталог: sidebar переходит наверх</td></tr>
+        <tr><td><code>≤ 900px</code></td><td>Sidebar скрыт → bottom sheet; product hero в колонку; container padding 24px</td></tr>
+        <tr><td><code>≤ 720px</code></td><td>Бургер-меню; hero без фото; компактные шрифты формы КП (placeholder 12px, согласие 11px); типографика heading/desc секции формы</td></tr>
+        <tr><td><code>≤ 600px</code></td><td>Каталог: 1 колонка, flex-row карточка, фото 80px; страницы товаров: .product-img-card height 200px</td></tr>
+        <tr><td><code>≤ 480px</code></td><td>Перекрыт правилами ≤ 600px</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       10. КОНТЕНТНЫЕ ОГРАНИЧЕНИЯ
+  ═══════════════════════════════════════════ -->
+  <div class="kit-section">
+    <div class="kit-section__title">10 — Контентные ограничения</div>
+    <table class="kit-token-table" style="background:#fff;border:1px solid #EAEAE5;border-radius:10px;overflow:hidden;">
+      <thead>
+        <tr><th>Запрет</th><th>Причина</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>НЕ упоминать виниловые перчатки</td><td>Компания их не продаёт</td></tr>
+        <tr><td>НЕ писать «по всей России»</td><td>Работают только по Чувашии</td></tr>
+        <tr><td>НЕ дублировать цифры 880+ / 740 млн / 20 лет в блоке «О нас»</td><td>Они только в hero — дублирование снижает доверие</td></tr>
+        <tr><td>НЕ писать заголовок «О нас» в этом блоке</td><td>Только eyebrow-тег</td></tr>
+        <tr><td>НЕ прятать «Запросить КП» ниже fold</td><td>Главный CTA должен быть в hero</td></tr>
+        <tr><td>НЕ делать форму более 4–5 полей</td><td>Baymard: длинные формы снижают конверсию</td></tr>
+        <tr><td>НЕ писать «2025» в футере</td><td>Только «2006–2026»</td></tr>
+        <tr><td>НЕ добавлять дезсредства</td><td>Только перчатки Ардейл и Атекс</td></tr>
+        <tr><td>Название: SteriMAX (латиницей)</td><td>«СтериМАКС-С» — устаревший вариант</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>
